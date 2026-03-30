@@ -1,0 +1,7 @@
+.env
+.*
+ssh-key
+authorized_keys
+app-home/DataBroker
+app-home/app.log
+app-home/core

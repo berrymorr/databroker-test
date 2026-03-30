@@ -1,0 +1,30 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        DEV_USER: ${DEV_USER}
+    env_file: .env
+    ports:
+      - "222:22"
+#    networks:
+#      - go-dev
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+    volumes:
+      - ./app-home:/home/${DEV_USER}/app
+      - ./authorized_keys:/var/authorized_keys
+      - ./.env:/var/.env
+      - ./.githubtoken:/.githubtoken
+#    depends_on:
+#      - db
+    restart: on-failure:5
+
+
+#networks:
+#  go-dev:
+#    driver: bridge
